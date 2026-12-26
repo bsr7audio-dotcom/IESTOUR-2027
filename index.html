@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>IESTOUR 2027 — Opening</title>
+<meta name="claude:search" content="Animasi pembukaan layar lebar IESTOUR 2027, Dies Natalis SMAN 2 Kota Mojokerto, bertema kosmik. Teks, warna, logo, dan durasinya bisa diubah lewat panel Edit.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Orbitron:wght@500;900&family=Rajdhani:wght@500;700&family=Playfair+Display:ital,wght@1,800&display=swap" rel="stylesheet">
@@ -85,7 +86,7 @@ body[data-s="1"] .logo{animation:lg 6.5s cubic-bezier(.2,.8,.2,1) forwards .5s}
 @keyframes sheen{0%,100%{background-position:100% 0}50%{background-position:0 0}}
 body.t .l{opacity:1;transform:none}
 .l.e{font-family:"Playfair Display","Times New Roman",serif;font-style:italic;font-weight:800;top:-.15em;margin:0 .05em 0 .02em}
-.yr{font-family:"Cinzel Decorative","Times New Roman",serif;font-weight:900;font-size:min(7.6vw,15vh);letter-spacing:.32em;margin:.5vh 0 0 .32em;color:#ff9ee0;-webkit-text-stroke:4px #ffc9f0;paint-order:stroke fill;text-shadow:0 3px 0 #d95bb5,0 6px 0 #a63d88,0 9px 0 #6b2257,0 0 24px rgba(255,170,230,.85),0 0 70px rgba(255,140,220,.6);position:relative;animation:pg 3.5s ease-in-out infiniteopacity:0;transform:translateZ(60px) scale(1.5);filter:blur(14px);transition:all 1.6s ease}
+.yr{font-family:"Cinzel Decorative","Times New Roman",serif;font-weight:900;font-size:min(7.6vw,15vh);letter-spacing:.32em;margin:.5vh 0 0 .32em;color:#ff9ee0;-webkit-text-stroke:4px #ffc9f0;paint-order:stroke fill;text-shadow:0 3px 0 #d95bb5,0 6px 0 #a63d88,0 9px 0 #6b2257,0 0 24px rgba(255,170,230,.85),0 0 70px rgba(255,140,220,.6);position:relative;animation:pg 3.5s ease-in-out infinite;opacity:0;transform:translateZ(60px) scale(1.5);filter:blur(14px);transition:all 1.6s ease}
 body.y .yr{opacity:1;transform:translateZ(60px);filter:blur(0)}
 .yr::after{content:attr(data-c);position:absolute;left:0;top:0;-webkit-text-stroke:0;text-shadow:none;background:linear-gradient(100deg,#ffd6f3 0,#ff9ee0 28%,#fff 50%,#ffb3e8 72%,#ffd6f3 100%);background-size:260% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;animation:sheen 3.2s ease-in-out infinite}
 @keyframes pg{50%{text-shadow:0 3px 0 #d95bb5,0 6px 0 #a63d88,0 9px 0 #6b2257,0 0 34px rgba(255,200,240,1),0 0 100px rgba(255,150,225,.85)}}
@@ -111,6 +112,13 @@ body.c .rp{opacity:.8}.rp:hover{opacity:1;box-shadow:0 0 18px var(--violet)}
 .rot button{font:700 4vw var(--d);letter-spacing:.12em;color:#fff;background:linear-gradient(90deg,var(--violet),var(--mag));border:0;border-radius:40px;padding:3vw 7vw;box-shadow:0 0 24px var(--mag)}
 @media (orientation:portrait){body:not(.go) .rot{display:flex}}
 @media (prefers-reduced-motion:reduce){.tr,.rays{animation-duration:60s}}
+#eb{position:fixed;top:10px;right:10px;z-index:61;opacity:.5}#eb:hover{opacity:1}
+#eb,#ed button{font:700 15px var(--b);color:#fff;background:#2a1466;border:1px solid #8d6bff;border-radius:8px;padding:8px 12px;cursor:pointer}
+#ed{position:fixed;top:0;right:0;bottom:0;width:min(340px,90vw);z-index:60;overflow:auto;padding:56px 14px 20px;background:rgba(10,4,32,.95);font:500 15px var(--b)}
+#ed[hidden]{display:none}#ed label{display:block;margin-bottom:10px}
+#ed input:not([type=color]),#ed textarea{display:block;width:100%;margin-top:3px;padding:7px;font:500 15px var(--b);background:#fff;color:#111;border:0;border-radius:6px;user-select:text}
+#ed div{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+body.edit .rot{display:none!important}
 </style>
 </head>
 <body data-s="0">
@@ -142,7 +150,7 @@ body.c .rp{opacity:.8}.rp:hover{opacity:1;box-shadow:0 0 18px var(--violet)}
 <div class="flash" id="flash"></div>
 <div class="rot" id="rot"><div class="ph"></div><p>PUTAR LAYAR KE<br>LANDSCAPE</p><button id="fsb">MULAI LAYAR PENUH</button></div>
 
-<script>
+<script data-own>
 const $=id=>document.getElementById(id),B=document.body,sleep=ms=>new Promise(r=>setTimeout(r,ms));
 
 /* 3D extrusion for title */
@@ -208,26 +216,28 @@ requestAnimationFrame(frame);
 /* timeline */
 async function wipe(){const w=$('wipe');w.classList.remove('go');void w.offsetWidth;w.classList.add('go');await sleep(800)}
 async function flash(){const f=$('flash');f.classList.remove('go');void f.offsetWidth;f.classList.add('go')}
+let tok=0;
+async function wait(ms){const t=tok;await sleep(ms);if(t!==tok)await new Promise(()=>{})}
 async function play(){
-  while(true){await runOnce();await sleep(30000);   // diam 30 detik
+  while(true){await runOnce();await wait(CFG.t3*1000);   // diam 30 detik
     tgtSpeed=.012;await wipe();                        // transisi keluar
     ['open','p0','t','y','s','d','c'].forEach(k=>B.classList.remove(k));B.dataset.s="0";
-    tgtNeb=.35;await sleep(400)}                       // reset lalu ulang otomatis
+    tgtNeb=.35;await wait(400)}                       // reset lalu ulang otomatis
 }
 async function runOnce(){
-  await sleep(300);B.classList.add('open');            // letterbox opens
-  await sleep(600);B.classList.add('p0');               // "presents" reveal
+  await wait(300);B.classList.add('open');            // letterbox opens
+  await wait(600);B.classList.add('p0');               // "presents" reveal
   tgtNeb=.5;
-  await sleep(4200);                                    // ~5s
+  await wait(CFG.t1*1000);                                    // ~5s
   tgtSpeed=.012;await wipe();B.dataset.s="1";           // warp → ribbons
-  await sleep(1200);tgtNeb=.7;
-  await sleep(5600);                                    // ~12.5s
+  await wait(1200);tgtNeb=.7;
+  await wait(CFG.t2*1000);                                    // ~12.5s
   tgtSpeed=.03;flash();await wipe();B.dataset.s="2";    // flash → hero
-  await sleep(500);B.classList.add('t');tgtSpeed=.0035; // 3D title flies in
-  await sleep(3400);B.classList.add('y');               // 2027
-  await sleep(1400);B.classList.add('s');               // slogan
-  await sleep(2800);B.classList.add('d');               // date
-  await sleep(1800);B.classList.add('c');               // caption
+  await wait(500);B.classList.add('t');tgtSpeed=.0035; // 3D title flies in
+  await wait(3400);B.classList.add('y');               // 2027
+  await wait(1400);B.classList.add('s');               // slogan
+  await wait(2800);B.classList.add('d');               // date
+  await wait(1800);B.classList.add('c');               // caption
   tgtSpeed=.0008;tgtNeb=.45;
 }
 let started=false;
@@ -238,6 +248,55 @@ $('fsb').onclick=fs;
 function chk(){if(innerWidth>=innerHeight)(document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(go)}
 chk();addEventListener('resize',chk);addEventListener('orientationchange',()=>setTimeout(chk,300));
 if(innerWidth<innerHeight)B.addEventListener('click',()=>{},{once:true});
+</script>
+<script type="application/json" id="cfg" data-own>{}</script>
+<script data-own>
+const DEF={id:'awal',pre:'WELCOME TO',school:'SMAN 2 KOTA MOJOKERTO',title:'IESTOUR',year:'2027',slogan:'SHOW SKILLS, TAKE VICTORY.',date:'23 – 24 JANUARI 2027',cap:'DIES NATALIS KE-44 • SMA NEGERI 2 KOTA MOJOKERTO',
+rib:'SHOW SKILLS ✦ TAKE VICTORY\nIESTOUR 2027\nTHE MAGIC OF COSMIC\nDIES NATALIS KE-44\nSMAN 2 MOJOKERTO',logo:'',violet:'#7b2cff',mag:'#ff3fd0',cy:'#35e0ff',gold:'#ffd36b',t1:4.2,t2:5.6,t3:30};
+const base=JSON.parse($('cfg').textContent),img=document.querySelector('.logo'),KEY='iestour-edit';
+let CFG={...DEF,...base};
+try{const o=JSON.parse(localStorage.getItem(KEY));if(o&&o.from===CFG.id)CFG={...CFG,...o.c}}catch(e){}
+function el(p,cls,txt){const e=document.createElement('span');e.className=cls;e.textContent=txt;p.appendChild(e);return e}
+function apply(){
+ const pre=document.querySelector('.pre');pre.textContent=CFG.pre;const sc=document.createElement('b');sc.textContent=CFG.school;pre.appendChild(sc);
+ const ti=$('title'),L=[...CFG.title];ti.textContent='';ti.style.fontSize=`min(${(80/Math.max(L.length,7)).toFixed(1)}vw,23vh)`;
+ L.forEach((c,i)=>{const e=el(ti,'l'+(i===1&&c==='E'?' e':''),c===' '?'\u00a0':c);e.dataset.c=e.textContent;e.style.transitionDelay=i*.22+'s'});
+ const y=document.querySelector('.yr');y.textContent=y.dataset.c=CFG.year;
+ let n=0;$('sl').textContent='';CFG.slogan.split(' ').forEach(w=>{const d=el($('sl'),'w','');[...w].forEach(ch=>el(d,'c',ch).style.transitionDelay=n++*.07+'s')});
+ document.querySelector('.dt').textContent=CFG.date;
+ const cp=document.querySelector('.cp');cp.textContent='';CFG.cap.split('•').forEach((p,i)=>{if(i){const m=document.createElement('em');m.textContent='•';cp.appendChild(m)}cp.append(p)});
+ const list=CFG.rib.split('\n').filter(v=>v.trim());
+ document.querySelectorAll('.tr').forEach((tr,i)=>{tr.textContent='';for(let j=0;j<14;j++)el(tr,'',list.length?list[i%list.length]+' ✦ ':'')});
+ img.src=CFG.logo||LOGO;
+ ['violet','mag','cy','gold'].forEach(k=>document.documentElement.style.setProperty('--'+k,CFG[k]));
+}
+const LOGO=img.getAttribute('src');
+function save(){try{localStorage.setItem(KEY,JSON.stringify({from:base.id||DEF.id,c:CFG}))}catch(e){}}
+function reset(){tok++;['open','p0','t','y','s','d','c'].forEach(k=>B.classList.remove(k));B.dataset.s='0';tgtSpeed=.0006;tgtNeb=.35}
+function show(n){reset();B.classList.add('open',...(n===0?['p0']:n===2?['t','y','s','d','c']:[]));B.dataset.s=n}
+const btn=document.createElement('button'),pn=document.createElement('aside');btn.id='eb';btn.textContent='✎ Edit';pn.id='ed';pn.hidden=true;B.append(btn,pn);
+function toggle(){pn.hidden=!pn.hidden;B.classList.toggle('edit',!pn.hidden);btn.textContent=pn.hidden?'✎ Edit':'✕ Tutup';if(pn.hidden){reset();started=true;B.classList.add('go');play()}else show(2)}
+btn.onclick=toggle;addEventListener('keydown',e=>{if(e.key.toLowerCase()==='e'&&!/INPUT|TEXTAREA/.test(e.target.tagName))toggle()});
+function row(name,fn){const d=pn.appendChild(document.createElement('div'));name.forEach((t,i)=>{const b=d.appendChild(document.createElement('button'));b.textContent=t;b.onclick=()=>fn(i)})}
+row(['Adegan 1','Adegan 2','Adegan 3'],show);
+[['pre','Teks pembuka'],['school','Nama sekolah'],['title','Judul besar'],['year','Tahun'],['slogan','Slogan'],['date','Tanggal'],['cap','Keterangan bawah'],['rib','Teks pita (satu per baris)','area'],['violet','Warna ungu','color'],['mag','Warna pink','color'],['cy','Warna biru','color'],['gold','Warna emas','color'],['t1','Lama adegan 1 (detik)','number'],['t2','Lama adegan 2 (detik)','number'],['t3','Jeda sebelum ulang (detik)','number'],['logo','Ganti logo','file']].forEach(([k,name,type])=>{
+ const l=pn.appendChild(document.createElement('label'));l.textContent=name;
+ const i=l.appendChild(document.createElement(type==='area'?'textarea':'input'));
+ if(type==='area')i.rows=5;else i.type=type||'text';
+ if(type==='file'){i.accept='image/*';i.onchange=()=>{if(!i.files[0])return;const r=new FileReader();r.onload=()=>{CFG.logo=r.result;apply();save();show(1)};r.readAsDataURL(i.files[0])}}
+ else{i.value=CFG[k];i.oninput=()=>{CFG[k]=type==='number'?Math.max(0,+i.value||0):i.value;apply();save()}}});
+function download(){
+ const d=document.documentElement.cloneNode(true),q=v=>d.querySelector(v);
+ d.removeAttribute('style');d.querySelectorAll('script:not([data-own])').forEach(e=>e.remove());d.querySelectorAll('#eb,#ed,.sm,.sd,.rb').forEach(e=>e.remove());q('#title').textContent='';q('#sl').textContent='';q('#hero').removeAttribute('style');
+ const b=q('body');b.removeAttribute('class');b.dataset.s='0';q('#wipe').className='wipe';q('#flash').className='flash';
+ q('#cfg').textContent=JSON.stringify({...CFG,id:String(Date.now())}).replace(/</g,'\\u003c');
+ if(CFG.logo)q('.logo').setAttribute('src',LOGO);
+ const html='<!DOCTYPE html>\n'+d.outerHTML,name='IESTOUR_edit.html';
+ if(dl){dl.save({filename:name,data:html}).catch(()=>{});return}
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([html],{type:'text/html'}));a.download=name;a.click()}
+let dl=null;if(window.claude&&window.claude.use)window.claude.use('downloads').then(v=>dl=v);
+row(['Simpan file HTML','Kembalikan awal'],i=>{if(!i)return download();try{localStorage.removeItem(KEY)}catch(e){}location.reload()});
+apply();
 </script>
 </body>
 </html>
